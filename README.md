@@ -17,7 +17,7 @@ O APK pronto para instalar está disponível na aba **Releases** deste repositó
 
 - **Sem anúncios, sem rastreamento e sem cadastro** — comunicação 100% direta na rede local (LAN).
 - **Descoberta automática** via **SSDP/UPnP** e **mDNS/DNS-SD**, além de **adição manual por IP**.
-- **Design escuro minimalista** com feedback tátil (haptic feedback), D-Pad circular, botões de Volume/Canal, barra de mídia e teclado numérico.
+- **Design escuro minimalista** com feedback tátil (haptic feedback), D-Pad circular, botões de Volume/Canal, barra de mídia, **teclado numérico**, **teclado do celular para digitar na TV** e **atalhos rápidos de apps** (YouTube, Netflix, Prime Video, Disney+, Max, Spotify e Globoplay).
 - **Persistência local** das TVs salvas e tokens de pareamento usando DataStore.
 - **Arquitetura modular de drivers**, facilitando o suporte a novos protocolos e marcas.
 
@@ -28,7 +28,7 @@ O APK pronto para instalar está disponível na aba **Releases** deste repositó
 | **Roku / Roku TV** (TCL, AOC, Philco, Semp, Express) | HTTP ECP | `8060` | Não requer* |
 | **Samsung (Tizen 2016+)** | WebSocket (WSS/WS) | `8002` / `8001` | Confirmação na TV |
 | **LG (webOS)** | SSAP WebSocket + Pointer | `3001` / `3000` | Confirmação na TV |
-| **Android TV / Google TV** (TCL, Sony, Philips, Xiaomi, Chromecast) | Remote Protocol v2 | `6466` | PIN na tela *(estrutura base)* |
+| **Android TV / Google TV** (TCL, Sony, Philips, Xiaomi, Chromecast) | Remote Protocol v2 | `6466` / `6467` | PIN na tela (TLS mútuo X.509) |
 | **Sony Bravia** | IRCC-IP (SOAP HTTP) | `80` | PSK opcional |
 | **Philips** | JointSpace (JSON HTTP/HTTPS) | `1925` / `1926` | Não requer (v1) |
 
@@ -53,10 +53,7 @@ O APK de debug é gerado em `app/build/outputs/apk/debug/`.
 
 ## Próximos passos (roadmap)
 
-- Finalizar handshake TLS mútuo completo (certificado cliente X.509) para Android TV / Google TV.
-- Teclado do celular para digitar diretamente na TV.
 - Modo touchpad / cursor para navegação.
-- Atalhos rápidos para apps (YouTube, Netflix, Prime Video, etc.).
 
 ## Apoie o projeto (Donate via Pix)
 
