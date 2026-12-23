@@ -8,7 +8,7 @@ Desenvolvido em **Kotlin + Jetpack Compose**, o app descobre Smart TVs automatic
 
 O APK pronto para instalar está disponível na aba **Releases** deste repositório:
 
-1. Acesse a aba **[https://github.com/pehgm/Controle-Universal-via-Wifi/releases/tag/Free_App no GitHub]**.
+1. Acesse a aba **[Releases](https://github.com/SEU-USUARIO/SEU-REPOSITORIO/releases)** no GitHub.
 2. Na versão mais recente, baixe o arquivo **`Controle Universal.apk`**.
 3. No celular Android, abra o arquivo baixado e permita a instalação de fontes desconhecidas (se solicitado).
 4. Conecte o celular e a TV na **mesma rede Wi-Fi** e abra o app.
@@ -57,3 +57,20 @@ O APK de debug é gerado em `app/build/outputs/apk/debug/`.
 - Teclado do celular para digitar diretamente na TV.
 - Modo touchpad / cursor para navegação.
 - Atalhos rápidos para apps (YouTube, Netflix, Prime Video, etc.).
+
+## Apoie o projeto (Donate via Pix)
+
+Este app é gratuito e **100% sem propagandas**. Se ele te ajudou e quiser apoiar o desenvolvimento, você pode fazer um Pix de qualquer valor:
+
+<p align="center">
+  <img src="assets/pix-qrcode.png" alt="QR Code Pix" width="220" />
+</p>
+
+**Chave Pix (aleatória):**
+
+```text
+fb5a1a47-9592-4ab8-9f10-7c837d4aa9a2
+```
+
+Obrigado pelo apoio! ❤️
+
