@@ -66,10 +66,10 @@ Este app é gratuito e **100% sem propagandas**. Se ele te ajudou e quiser apoia
   <img src="assets/pix-qrcode.png" alt="QR Code Pix" width="220" />
 </p>
 
-**Chave Pix (aleatória):**
+**Pix Copia e Cola:**
 
 ```text
-fb5a1a47-9592-4ab8-9f10-7c837d4aa9a2
+00020126580014br.gov.bcb.pix0136fb5a1a47-9592-4ab8-9f10-7c837d4aa9a25204000053039865802BR5913Pedro Giudice6009Sao Paulo62240520daqr10085274141651906304BB01
 ```
 
 Obrigado pelo apoio! ❤️
