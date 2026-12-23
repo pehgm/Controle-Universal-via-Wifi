@@ -8,7 +8,7 @@ Desenvolvido em **Kotlin + Jetpack Compose**, o app descobre Smart TVs automatic
 
 O APK pronto para instalar está disponível na aba **Releases** deste repositório:
 
-1. Acesse a aba **[Releases]([[https://github.com/SEU-USUARIO/SEU-REPOSITORIO/releases](https://github.com/pehgm/Controle-Universal-via-Wifi/releases)](https://github.com/pehgm/Controle-Universal-via-Wifi/releases/tag/Free_App))** no GitHub.
+1. Acesse a aba **[https://github.com/pehgm/Controle-Universal-via-Wifi/releases/tag/Free_App no GitHub]**.
 2. Na versão mais recente, baixe o arquivo **`Controle Universal.apk`**.
 3. No celular Android, abra o arquivo baixado e permita a instalação de fontes desconhecidas (se solicitado).
 4. Conecte o celular e a TV na **mesma rede Wi-Fi** e abra o app.
