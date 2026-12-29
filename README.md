@@ -63,18 +63,6 @@ O APK **Release assinado** (~1,7 MB, otimizado e ofuscado com R8) está disponí
 - **Estado e persistência:** ViewModel, StateFlow, Coroutines, Lifecycle e DataStore Preferences
 - **SDK:** Android `minSdk 26` / `targetSdk 35`
 
-## Como compilar
-
-```powershell
-# Build de debug
-.\gradlew.bat assembleDebug
-
-# Build de release (assinada e ofuscada com R8 — requer keystore.properties local)
-.\gradlew.bat assembleRelease
-```
-
-O APK Release é gerado em `app/build/outputs/apk/release/`.
-
 ## Próximos passos (roadmap)
 
 - Modo touchpad / cursor para navegação.
