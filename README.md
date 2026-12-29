@@ -24,13 +24,13 @@ O APK **Release assinado** (~1,7 MB, otimizado e ofuscado com R8) está disponí
   - **LG (webOS):** código de **8 dígitos** exibido na TV (`ssap://pairing/setPin`), com fallback automático para confirmação na tela (`PROMPT`).
   - **Android TV / Google TV:** handshake **TLS mútuo completo (certificado cliente X.509 no Android Keystore)**, código de **6 caracteres hexadecimais** e keepalive/ping contínuo.
 - **Reconexão automática ao bloquear/desbloquear a tela** — o app preserva os tokens salvos (`authToken` / `client-key`), não despareia quando o celular entra em espera e reconecta silenciosamente ao voltar.
-- **Pop-up flutuante e notificação silenciosa de status** — exibe o **modelo da TV** e a condição em tempo real:
+- **Pop-up flutuante e notificação silenciosa de status** — exibe o **modelo da TV** e a condição em tempo real (com botão de sino no topo para **ativar/desativar** quando quiser):
   - 🟢 **Conectado**
   - 🟡 **Ausente** *(tela bloqueada / segundo plano / reconectando)*
   - 🔴 **Desconectado**
+- **Controle de volume pelos botões físicos do celular** — enquanto a tela do controle está aberta, os botões `VOL +` e `VOL -` do aparelho aumentam e diminuem o volume da TV diretamente (com feedback tátil e suporte a manter pressionado).
 - **Teclado do celular para digitar na TV** — envio direto de texto para campos de busca e login (Roku, Android TV / Google TV, LG webOS e Samsung Tizen).
 - **Atalhos rápidos para apps** — barra horizontal com **YouTube**, **Netflix**, **Prime Video**, **Disney+**, **Max**, **Spotify** e **Globoplay**.
-- **Controle de volume pelos botões físicos do celular** — enquanto a tela do controle está aberta, os botões `VOL +` e `VOL -` do aparelho aumentam e diminuem o volume da TV diretamente (com feedback tátil e suporte a manter pressionado).
 - **Design escuro minimalista** com feedback tátil (haptic feedback), D-Pad circular, botões de Volume/Canal, barra de mídia e teclado numérico.
 - **Persistência local** das TVs salvas e tokens de pareamento usando DataStore Preferences.
 
@@ -49,8 +49,9 @@ O APK **Release assinado** (~1,7 MB, otimizado e ofuscado com R8) está disponí
 
 ## Segurança e privacidade
 
-- **Escopo estrito de rede local (`NetworkGuard`):** bloqueia conexões HTTP/WS e certificados autoassinados fora de faixas privadas RFC 1918 / link-local (proteção contra SSRF e redirecionamentos indevidos).
-- **Redirecionamentos HTTP/SSL desativados** e limite de **256 KB** na leitura do XML UPnP.
+- **Escopo estrito de rede local (`NetworkGuard`):** aplicado em todos os drivers, no mDNS e no SSDP — bloqueia conexões HTTP/WS, portas inválidas e certificados autoassinados fora de faixas privadas RFC 1918 / link-local (proteção contra SSRF).
+- **Sanitização e limites anti-abuso:** codificação de token na URL WebSocket (Samsung), proteção contra injeção de header CRLF no `X-Auth-PSK` (Sony), limite de tamanho no `sendText`, no nome mDNS e de **256 KB** no XML UPnP.
+- **Redirecionamentos HTTP/SSL desativados** no `OkHttp`.
 - **Backups desativados** (`allowBackup="false"` e `data_extraction_rules.xml`) para proteger tokens de pareamento e PSK salvos localmente.
 - **Android Keystore:** chave privada RSA-2048 do cliente Android TV armazenada diretamente no cofre do sistema.
 - **Ofuscação e redução com R8/ProGuard:** builds `release` assinadas, minificadas, sem logs de debug (`Log.v/d/i`) e com classes ofuscadas.
