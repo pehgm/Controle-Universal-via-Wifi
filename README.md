@@ -1,12 +1,14 @@
 # Controle Universal (Android)
 
-Aplicativo Android nativo de **controle remoto universal via Wi-Fi**, construído com foco em **zero propaganda**, baixa latência e interface escura minimalista inspirada em um controle físico.
+*by pehgm*
 
-Desenvolvido em **Kotlin + Jetpack Compose**, o app descobre Smart TVs automaticamente na rede local (SSDP/UPnP e mDNS) e também permite adicionar dispositivos manualmente por IP.
+Aplicativo Android nativo de **controle remoto universal via Wi-Fi**, construído com foco em **zero propaganda**, baixa latência, segurança na rede local e interface escura minimalista inspirada em um controle físico.
+
+Desenvolvido em **Kotlin + Jetpack Compose**, o app descobre Smart TVs automaticamente na rede Wi-Fi (SSDP/UPnP e mDNS), também permite adicionar dispositivos manualmente por IP e mantém a TV pareada mesmo quando a tela do celular é bloqueada.
 
 ## Download e instalação
 
-O APK pronto para instalar está disponível na aba **Releases** deste repositório:
+O APK **Release assinado** (~1,7 MB, otimizado e ofuscado com R8) está disponível na aba **Releases** deste repositório:
 
 1. Acesse a aba **[Releases](https://github.com/SEU-USUARIO/SEU-REPOSITORIO/releases)** no GitHub.
 2. Na versão mais recente, baixe o arquivo **`Controle Universal.apk`**.
@@ -16,10 +18,20 @@ O APK pronto para instalar está disponível na aba **Releases** deste repositó
 ## Principais recursos
 
 - **Sem anúncios, sem rastreamento e sem cadastro** — comunicação 100% direta na rede local (LAN).
-- **Descoberta automática** via **SSDP/UPnP** e **mDNS/DNS-SD**, além de **adição manual por IP**.
-- **Design escuro minimalista** com feedback tátil (haptic feedback), D-Pad circular, botões de Volume/Canal, barra de mídia, **teclado numérico**, **teclado do celular para digitar na TV** e **atalhos rápidos de apps** (YouTube, Netflix, Prime Video, Disney+, Max, Spotify e Globoplay).
-- **Persistência local** das TVs salvas e tokens de pareamento usando DataStore.
-- **Arquitetura modular de drivers**, facilitando o suporte a novos protocolos e marcas.
+- **Tela inicial animada (Splash Screen)** com identidade visual própria (*by pehgm*) enquanto a busca de TVs já inicia em segundo plano.
+- **Descoberta automática** via **SSDP/UPnP** (com decodificação de nomes XML) e **mDNS/DNS-SD**, além de **adição manual por IP**.
+- **Pareamento por código (PIN):**
+  - **LG (webOS):** código de **8 dígitos** exibido na TV (`ssap://pairing/setPin`), com fallback automático para confirmação na tela (`PROMPT`).
+  - **Android TV / Google TV:** handshake **TLS mútuo completo (certificado cliente X.509 no Android Keystore)**, código de **6 caracteres hexadecimais** e keepalive/ping contínuo.
+- **Reconexão automática ao bloquear/desbloquear a tela** — o app preserva os tokens salvos (`authToken` / `client-key`), não despareia quando o celular entra em espera e reconecta silenciosamente ao voltar.
+- **Pop-up flutuante e notificação silenciosa de status** — exibe o **modelo da TV** e a condição em tempo real:
+  - 🟢 **Conectado**
+  - 🟡 **Ausente** *(tela bloqueada / segundo plano / reconectando)*
+  - 🔴 **Desconectado**
+- **Teclado do celular para digitar na TV** — envio direto de texto para campos de busca e login (Roku, Android TV / Google TV, LG webOS e Samsung Tizen).
+- **Atalhos rápidos para apps** — barra horizontal com **YouTube**, **Netflix**, **Prime Video**, **Disney+**, **Max**, **Spotify** e **Globoplay**.
+- **Design escuro minimalista** com feedback tátil (haptic feedback), D-Pad circular, botões de Volume/Canal, barra de mídia e teclado numérico.
+- **Persistência local** das TVs salvas e tokens de pareamento usando DataStore Preferences.
 
 ## TVs e protocolos suportados
 
@@ -27,29 +39,40 @@ O APK pronto para instalar está disponível na aba **Releases** deste repositó
 | --- | --- | --- | --- |
 | **Roku / Roku TV** (TCL, AOC, Philco, Semp, Express) | HTTP ECP | `8060` | Não requer* |
 | **Samsung (Tizen 2016+)** | WebSocket (WSS/WS) | `8002` / `8001` | Confirmação na TV |
-| **LG (webOS)** | SSAP WebSocket + Pointer | `3001` / `3000` | Confirmação na TV |
-| **Android TV / Google TV** (TCL, Sony, Philips, Xiaomi, Chromecast) | Remote Protocol v2 | `6466` / `6467` | PIN na tela (TLS mútuo X.509) |
+| **LG (webOS)** | SSAP WebSocket + Pointer | `3001` / `3000` | Código PIN (8 dígitos) ou confirmação na TV |
+| **Android TV / Google TV** (TCL, Sony, Philips, Xiaomi, Chromecast) | Remote Protocol v2 | `6466` / `6467` | Código PIN (6 caracteres, TLS mútuo X.509) |
 | **Sony Bravia** | IRCC-IP (SOAP HTTP) | `80` | PSK opcional |
 | **Philips** | JointSpace (JSON HTTP/HTTPS) | `1925` / `1926` | Não requer (v1) |
 
 > *Em TVs com **Roku OS 14.1+**, se os comandos retornarem `HTTP 403`, ative na TV: **Configurações → Sistema → Configurações avançadas do sistema → Controle por aplicativos móveis → Acesso à rede → Ativado** (ou **Permissivo**, caso esteja em sub-redes diferentes).
 
+## Segurança e privacidade
+
+- **Escopo estrito de rede local (`NetworkGuard`):** bloqueia conexões HTTP/WS e certificados autoassinados fora de faixas privadas RFC 1918 / link-local (proteção contra SSRF e redirecionamentos indevidos).
+- **Redirecionamentos HTTP/SSL desativados** e limite de **256 KB** na leitura do XML UPnP.
+- **Backups desativados** (`allowBackup="false"` e `data_extraction_rules.xml`) para proteger tokens de pareamento e PSK salvos localmente.
+- **Android Keystore:** chave privada RSA-2048 do cliente Android TV armazenada diretamente no cofre do sistema.
+- **Ofuscação e redução com R8/ProGuard:** builds `release` assinadas, minificadas, sem logs de debug (`Log.v/d/i`) e com classes ofuscadas.
+
 ## Stack e arquitetura
 
 - **Linguagem:** Kotlin
 - **UI:** Jetpack Compose + Material 3
-- **Rede:** OkHttp (HTTP/WebSocket) + `NsdManager` (mDNS) + `DatagramSocket` (SSDP)
-- **Estado e persistência:** ViewModel, StateFlow, Coroutines e DataStore Preferences
+- **Rede:** OkHttp (HTTP/WebSocket) + `NsdManager` (mDNS) + `DatagramSocket` (SSDP) + `SSLSocket` (mTLS)
+- **Estado e persistência:** ViewModel, StateFlow, Coroutines, Lifecycle e DataStore Preferences
 - **SDK:** Android `minSdk 26` / `targetSdk 35`
 
 ## Como compilar
 
 ```powershell
-# No Windows
+# Build de debug
 .\gradlew.bat assembleDebug
+
+# Build de release (assinada e ofuscada com R8 — requer keystore.properties local)
+.\gradlew.bat assembleRelease
 ```
 
-O APK de debug é gerado em `app/build/outputs/apk/debug/`.
+O APK Release é gerado em `app/build/outputs/apk/release/`.
 
 ## Próximos passos (roadmap)
 
@@ -70,4 +93,3 @@ Este app é gratuito e **100% sem propagandas**. Se ele te ajudou e quiser apoia
 ```
 
 Obrigado pelo apoio! ❤️
-
