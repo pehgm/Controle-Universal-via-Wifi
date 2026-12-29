@@ -30,6 +30,7 @@ O APK **Release assinado** (~1,7 MB, otimizado e ofuscado com R8) está disponí
   - 🔴 **Desconectado**
 - **Teclado do celular para digitar na TV** — envio direto de texto para campos de busca e login (Roku, Android TV / Google TV, LG webOS e Samsung Tizen).
 - **Atalhos rápidos para apps** — barra horizontal com **YouTube**, **Netflix**, **Prime Video**, **Disney+**, **Max**, **Spotify** e **Globoplay**.
+- **Controle de volume pelos botões físicos do celular** — enquanto a tela do controle está aberta, os botões `VOL +` e `VOL -` do aparelho aumentam e diminuem o volume da TV diretamente (com feedback tátil e suporte a manter pressionado).
 - **Design escuro minimalista** com feedback tátil (haptic feedback), D-Pad circular, botões de Volume/Canal, barra de mídia e teclado numérico.
 - **Persistência local** das TVs salvas e tokens de pareamento usando DataStore Preferences.
 
